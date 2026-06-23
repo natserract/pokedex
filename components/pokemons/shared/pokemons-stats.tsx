@@ -25,29 +25,31 @@ export default function PokemonStats({ data }: Props) {
   return (
     <div className="border-foreground/20 border p-5">
       <div className="grid grid-cols-2 gap-5 sm:grid-cols-4 md:grid-cols-6">
-        {statsIterations.map((stat) => {
-          return (
-            <div key={stat.name}>
-              <h4 className="mb-2">{toCamelCase(stat.name)}</h4>
-
-              <ul className="list-none">
-                {stat.values.map((value) => (
-                  <li
-                    key={`${stat.name}-${value.id}`}
-                    data-value={value.id}
-                    className={cn("mb-1 h-[0.2em] w-full bg-white", {
-                      "active bg-brand-300": value.active,
-                    })}
-                  ></li>
-                ))}
-                <span className="text-foreground/30 text-xs">
-                  {stat.base_stat}%
-                </span>
-              </ul>
-            </div>
-          );
-        })}
+        {statsIterations.map(renderStat)}
       </div>
+    </div>
+  );
+}
+
+function renderStat(stat: CreateStatsIterationReturns) {
+  return (
+    <div key={stat.name}>
+      <h4 className="mb-2">{toCamelCase(stat.name)}</h4>
+
+      <ul className="list-none">
+        {stat.values.map((value) => (
+          <li
+            key={`${stat.name}-${value.id}`}
+            data-value={value.id}
+            className={cn("mb-1 h-[0.2em] w-full bg-white", {
+              "active bg-brand-300": value.active,
+            })}
+          ></li>
+        ))}
+        <span className="text-foreground/30 text-xs">
+          {stat.base_stat}%
+        </span>
+      </ul>
     </div>
   );
 }

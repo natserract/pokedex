@@ -69,8 +69,6 @@ export function PokemonComparisons({ data }: Props) {
         limit,
       });
 
-      // The behaviour's, the initial value of selected items is current pokemon `data`
-      // So, the current data within same name/id will excluded
       const filteredPokemons = responses.results.filter(
         (val) => val.name !== data.name,
       );
@@ -108,7 +106,6 @@ export function PokemonComparisons({ data }: Props) {
   const handleToSelectItems = () => {
     setEvent(Events.SELECT_ITEMS);
 
-    // Initial fetch
     startTransition(async () => {
       await fetchPokemons(pagination.offset, pagination.limit);
     });
@@ -118,7 +115,6 @@ export function PokemonComparisons({ data }: Props) {
     setEvent(Events.PROCEED);
   };
 
-  // Fetch if pagination state changed
   useEffect(() => {
     startTransition(async () => {
       await fetchPokemons(pagination.offset, pagination.limit);
@@ -221,7 +217,7 @@ export function SelectItemsContent({
               }}
               onSelect={handleSelect}
               isSelected={isSelected(pokemon.name)}
-              maxSelected={selectedItemsLen === 3} // Max selected items 3
+              maxSelected={selectedItemsLen === 3}
             />
           );
         })}

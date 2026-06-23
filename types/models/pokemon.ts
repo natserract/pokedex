@@ -1,4 +1,9 @@
 import type { NamedAPIResource } from "~/types/models";
+import type { PokemonAbility } from "~/types/models/pokemonAbility";
+import type { PokemonType } from "~/types/models/pokemonType";
+import type { PokemonStat } from "~/types/models/pokemonStat";
+import type { PokemonMove } from "~/types/models/pokemonMove";
+import type { PokemonSprites } from "~/types/models/pokemonSprites";
 
 export interface Pokemon {
   /** The identifier for this resource */
@@ -35,6 +40,7 @@ export interface Pokemon {
   types: PokemonType[];
 }
 
+// pokemonAbility.ts
 export interface PokemonAbility {
   /** Whether or not this is a hidden ability */
   is_hidden: boolean;
@@ -44,6 +50,7 @@ export interface PokemonAbility {
   ability: NamedAPIResource;
 }
 
+// pokemonType.ts
 export interface PokemonType {
   /** The order the Pokémon's types are listed in */
   slot: number;
@@ -51,6 +58,7 @@ export interface PokemonType {
   type: NamedAPIResource;
 }
 
+// pokemonStat.ts
 export interface PokemonStat {
   /** The stat the Pokémon has */
   stat: NamedAPIResource;
@@ -60,6 +68,7 @@ export interface PokemonStat {
   base_stat: number;
 }
 
+// pokemonMove.ts
 export interface PokemonMove {
   /** The move the Pokémon can learn */
   move: NamedAPIResource;
@@ -76,6 +85,7 @@ export interface PokemonMoveVersion {
   level_learned_at: number;
 }
 
+// pokemonSprites.ts
 export interface PokemonSprites {
   /** The default depiction of this Pokémon from the front in battle */
   front_default: string | null;

@@ -25,30 +25,33 @@ export default function PokemonStats({ data }: Props) {
   return (
     <div className="border-foreground/20 border p-5">
       <div className="grid grid-cols-2 gap-5 sm:grid-cols-4 md:grid-cols-6">
-        {statsIterations.map((stat) => {
-          return (
-            <div key={stat.name}>
-              <h4 className="mb-2">{toCamelCase(stat.name)}</h4>
-
-              <ul className="list-none">
-                {stat.values.map((value) => (
-                  <li
-                    key={`${stat.name}-${value.id}`}
-                    data-value={value.id}
-                    className={cn("mb-1 h-[0.2em] w-full bg-white", {
-                      "active bg-brand-300": value.active,
-                    })}
-                  ></li>
-                ))}
-                <span className="text-foreground/30 text-xs">
-                  {stat.base_stat}%
-                </span>
-              </ul>
-            </div>
-          );
-        })}
+        {statsIterations.map(renderStat)}
       </div>
     </div>
+  );
+}
+
+function renderStat(stat: CreateStatsIterationReturns) {
+  return (
+    <div key={stat.name}>
+      <h4 className="mb-2">{toCamelCase(stat.name)}</h4>
+      <ul className="list-none">
+        {stat.values.map(renderStatValue(stat.name))}
+        <span className="text-foreground/30 text-xs">{stat.base_stat}%</span>
+      </ul>
+    </div>
+  );
+}
+
+function renderStatValue(statName: string) {
+  return (value: { id: number; active: boolean | undefined }) => (
+    <li
+      key={`${statName}-${value.id}`}
+      data-value={value.id}
+      className={cn("mb-1 h-[0.2em] w-full bg-white", {
+        "active bg-brand-300": value.active,
+      })}
+    ></li>
   );
 }
 
@@ -67,30 +70,19 @@ export function createStatIteration({
   stat,
   base_stat,
 }: CreateStatsIterationParams): CreateStatsIterationReturns {
-  let iters: {
-    id: number;
-    active: boolean | undefined;
-  }[] = [];
-
   const statsConfigurations = {
     min: 0,
     max: 100,
   };
 
-  for (let i = statsConfigurations.min; i < statsConfigurations.max; i++) {
-    iters.push({ id: i, active: false });
-
-    if (i < base_stat) {
-      iters[i] = {
-        id: i,
-        active: true,
-      };
-    }
-  }
+  const iters = Array.from({ length: statsConfigurations.max }, (_, i) => ({
+    id: i,
+    active: i < base_stat,
+  })).reverse();
 
   return {
     name: stat.name,
     base_stat,
-    values: iters.reverse(),
+    values: iters,
   };
 }

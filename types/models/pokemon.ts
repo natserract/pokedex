@@ -1,4 +1,5 @@
 import type { NamedAPIResource } from "~/types/models";
+import type { PokemonAbility, PokemonType, PokemonStat, PokemonMove, PokemonSprites } from "./pokemonDetails";
 
 export interface Pokemon {
   /** The identifier for this resource */
@@ -34,6 +35,8 @@ export interface Pokemon {
   /** A list of details showing types this Pokémon has */
   types: PokemonType[];
 }
+
+// pokemonDetails.ts
 
 export interface PokemonAbility {
   /** Whether or not this is a hidden ability */

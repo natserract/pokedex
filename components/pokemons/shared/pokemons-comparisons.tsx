@@ -42,7 +42,6 @@ type Props = {
 
 export function PokemonComparisons({ data }: Props) {
   const [pokemons, setPokemons] = useState<Pokemons>({});
-
   const [event, setEvent] = useState<Events | undefined>();
   const [pagination, setPagination] = useState<Pagination>({
     offset: 0,
@@ -62,63 +61,24 @@ export function PokemonComparisons({ data }: Props) {
   const hasNext = useMemo(() => !!pokemons.next, [pokemons.next]);
   const hasPrev = useMemo(() => !!pokemons.previous, [pokemons.previous]);
 
-  const fetchPokemons = useCallback(
-    async (offset: number, limit: number) => {
-      const responses = await listPokemonsCall({
-        offset,
-        limit,
-      });
+  const fetchPokemons = useFetchPokemons(data.name, setPokemons);
 
-      // The behaviour's, the initial value of selected items is current pokemon `data`
-      // So, the current data within same name/id will excluded
-      const filteredPokemons = responses.results.filter(
-        (val) => val.name !== data.name,
-      );
-      setPokemons({
-        ...responses,
-        results: filteredPokemons,
-      });
-    },
-    [data.name],
+  const handleToggleDialog = useHandleToggleDialog(setEvent, clear);
+
+  const handleNextPagination = useHandlePagination(setPagination, "next");
+  const handlePrevPagination = useHandlePagination(setPagination, "prev");
+
+  const handleToSelectItems = useHandleToSelectItems(
+    setEvent,
+    startTransition,
+    fetchPokemons,
+    pagination
   );
-
-  const handleToggleDialog = (open: boolean) => {
-    if (open) {
-      setEvent(Events.SELECT_ITEMS);
-    } else {
-      setEvent(undefined);
-      clear();
-    }
-  };
-
-  const handleNextPagination = () => {
-    setPagination((state) => ({
-      ...state,
-      offset: state.offset + state.limit,
-    }));
-  };
-
-  const handlePrevPagination = () => {
-    setPagination((state) => ({
-      ...state,
-      offset: state.offset - state.limit,
-    }));
-  };
-
-  const handleToSelectItems = () => {
-    setEvent(Events.SELECT_ITEMS);
-
-    // Initial fetch
-    startTransition(async () => {
-      await fetchPokemons(pagination.offset, pagination.limit);
-    });
-  };
 
   const handleToProceed = () => {
     setEvent(Events.PROCEED);
   };
 
-  // Fetch if pagination state changed
   useEffect(() => {
     startTransition(async () => {
       await fetchPokemons(pagination.offset, pagination.limit);
@@ -324,4 +284,61 @@ export function ComparisonItemsContent({
       })}
     </div>
   );
+}
+
+function useFetchPokemons(dataName, setPokemons) {
+  return useCallback(
+    async (offset, limit) => {
+      const responses = await listPokemonsCall({
+        offset,
+        limit,
+      });
+
+      const filteredPokemons = responses.results.filter(
+        (val) => val.name !== dataName
+      );
+      setPokemons({
+        ...responses,
+        results: filteredPokemons,
+      });
+    },
+    [dataName]
+  );
+}
+
+function useHandleToggleDialog(setEvent, clear) {
+  return (open) => {
+    if (open) {
+      setEvent(Events.SELECT_ITEMS);
+    } else {
+      setEvent(undefined);
+      clear();
+    }
+  };
+}
+
+function useHandlePagination(setPagination, direction) {
+  return () => {
+    setPagination((state) => ({
+      ...state,
+      offset:
+        direction === "next"
+          ? state.offset + state.limit
+          : state.offset - state.limit,
+    }));
+  };
+}
+
+function useHandleToSelectItems(
+  setEvent,
+  startTransition,
+  fetchPokemons,
+  pagination
+) {
+  return () => {
+    setEvent(Events.SELECT_ITEMS);
+    startTransition(async () => {
+      await fetchPokemons(pagination.offset, pagination.limit);
+    });
+  };
 }

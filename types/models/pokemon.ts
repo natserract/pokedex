@@ -1,4 +1,9 @@
 import type { NamedAPIResource } from "~/types/models";
+import type { PokemonAbility } from "~/types/models/pokemonAbility";
+import type { PokemonType } from "~/types/models/pokemonType";
+import type { PokemonStat } from "~/types/models/pokemonStat";
+import type { PokemonMove } from "~/types/models/pokemonMove";
+import type { PokemonSprites } from "~/types/models/pokemonSprites";
 
 export interface Pokemon {
   /** The identifier for this resource */

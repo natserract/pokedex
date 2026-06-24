@@ -129,7 +129,7 @@ export async function getPokemon({
     name: pokemonData.name,
     height: pokemonData.height,
     weight: pokemonData.weight,
-    abilityName: abilityName?.name || "",
+    abilityName: abilityName ? abilityName.name : "",
     description: pokemonAbilityData.effect_entries[0]?.effect || "",
     thumbnailUrl: pokemonData.sprites.front_default,
     coverUrl: pokemonData.sprites.other?.home.front_default || "",

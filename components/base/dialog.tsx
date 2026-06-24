@@ -7,11 +7,8 @@ import { XIcon } from "lucide-react";
 import { cn } from "~/utils/cn";
 
 const Root = DialogPrimitive.Root;
-
 const Trigger = DialogPrimitive.Trigger;
-
 const Portal = DialogPrimitive.Portal;
-
 const Close = DialogPrimitive.Close;
 
 const Overlay = React.forwardRef<

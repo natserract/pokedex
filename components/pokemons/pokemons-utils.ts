@@ -124,13 +124,17 @@ export async function getPokemon({
     ({ language }) => language.name === "en",
   )?.name || "";
 
+  const description = pokemonAbilityData.effect_entries.find(
+    ({ language }) => language.name === "en",
+  )?.effect || "";
+
   return {
     id: pokemonData.id,
     name: pokemonData.name,
     height: pokemonData.height,
     weight: pokemonData.weight,
     abilityName: abilityName,
-    description: pokemonAbilityData.effect_entries[0]?.effect || "",
+    description: description,
     thumbnailUrl: pokemonData.sprites.front_default,
     coverUrl: pokemonData.sprites.other?.home.front_default || "",
     stats: pokemonData.stats,

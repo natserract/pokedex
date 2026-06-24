@@ -1,20 +1,11 @@
 "use client";
-import React, {
-  useCallback,
-  useState,
-  useMemo,
-  useTransition,
-  useEffect,
-} from "react";
+import React, { useCallback, useState, useMemo, useTransition, useEffect } from "react";
 import Image from "next/image";
 
 import Button from "~/components/base/button";
 import { Loading } from "~/components/base/loading";
 import * as Dialog from "~/components/base/dialog";
-import type {
-  PokemonDataGet,
-  PokemonDataList,
-} from "~/components/pokemons/shared/types";
+import type { PokemonDataGet, PokemonDataList } from "~/components/pokemons/shared/types";
 import { PokemonsTypes } from "~/components/pokemons/shared/pokemons-types";
 import { listPokemons as listPokemonsCall } from "~/components/pokemons/pokemons-utils";
 import { PokemonsTitle } from "~/components/pokemons/shared/pokemons-card/pokemons-card";
@@ -23,7 +14,6 @@ import { PokemonsCardSelectable } from "~/components/pokemons/shared/pokemons-ca
 
 import useSelectedItems from "~/hooks/useSelectedItems";
 
-// @todo: fix list pokemons mapper types
 type Pokemons = any;
 
 type Pagination = {
@@ -42,45 +32,20 @@ type Props = {
 
 export function PokemonComparisons({ data }: Props) {
   const [pokemons, setPokemons] = useState<Pokemons>({});
-
   const [event, setEvent] = useState<Events | undefined>();
-  const [pagination, setPagination] = useState<Pagination>({
-    offset: 0,
-    limit: 20,
-  });
-
+  const [pagination, setPagination] = useState<Pagination>({ offset: 0, limit: 20 });
   const [isPending, startTransition] = useTransition();
 
-  const {
-    selectedItems,
-    selectedItemsLen,
-    isSelected,
-    updateSelectedItem,
-    clear,
-  } = useSelectedItems<PokemonDataList>();
+  const { selectedItems, selectedItemsLen, isSelected, updateSelectedItem, clear } = useSelectedItems<PokemonDataList>();
 
   const hasNext = useMemo(() => !!pokemons.next, [pokemons.next]);
   const hasPrev = useMemo(() => !!pokemons.previous, [pokemons.previous]);
 
-  const fetchPokemons = useCallback(
-    async (offset: number, limit: number) => {
-      const responses = await listPokemonsCall({
-        offset,
-        limit,
-      });
-
-      // The behaviour's, the initial value of selected items is current pokemon `data`
-      // So, the current data within same name/id will excluded
-      const filteredPokemons = responses.results.filter(
-        (val) => val.name !== data.name,
-      );
-      setPokemons({
-        ...responses,
-        results: filteredPokemons,
-      });
-    },
-    [data.name],
-  );
+  const fetchPokemons = useCallback(async (offset: number, limit: number) => {
+    const responses = await listPokemonsCall({ offset, limit });
+    const filteredPokemons = responses.results.filter((val) => val.name !== data.name);
+    setPokemons({ ...responses, results: filteredPokemons });
+  }, [data.name]);
 
   const handleToggleDialog = (open: boolean) => {
     if (open) {
@@ -92,23 +57,15 @@ export function PokemonComparisons({ data }: Props) {
   };
 
   const handleNextPagination = () => {
-    setPagination((state) => ({
-      ...state,
-      offset: state.offset + state.limit,
-    }));
+    setPagination((state) => ({ ...state, offset: state.offset + state.limit }));
   };
 
   const handlePrevPagination = () => {
-    setPagination((state) => ({
-      ...state,
-      offset: state.offset - state.limit,
-    }));
+    setPagination((state) => ({ ...state, offset: state.offset - state.limit }));
   };
 
   const handleToSelectItems = () => {
     setEvent(Events.SELECT_ITEMS);
-
-    // Initial fetch
     startTransition(async () => {
       await fetchPokemons(pagination.offset, pagination.limit);
     });
@@ -118,7 +75,6 @@ export function PokemonComparisons({ data }: Props) {
     setEvent(Events.PROCEED);
   };
 
-  // Fetch if pagination state changed
   useEffect(() => {
     startTransition(async () => {
       await fetchPokemons(pagination.offset, pagination.limit);
@@ -127,11 +83,7 @@ export function PokemonComparisons({ data }: Props) {
 
   return (
     <Dialog.Root open={!!event} onOpenChange={handleToggleDialog}>
-      <Button
-        variant="secondary"
-        className="mt-5 w-full"
-        onClick={handleToSelectItems}
-      >
+      <Button variant="secondary" className="mt-5 w-full" onClick={handleToSelectItems}>
         Compares
       </Button>
 
@@ -139,9 +91,7 @@ export function PokemonComparisons({ data }: Props) {
         <Dialog.Content className="h-full overflow-y-auto">
           <Dialog.Title>
             {renderTitleByEvent(event)}
-            <span className="text-foreground/30 block pt-2 text-sm font-normal">
-              (Max: 3 items)
-            </span>
+            <span className="text-foreground/30 block pt-2 text-sm font-normal">(Max: 3 items)</span>
           </Dialog.Title>
 
           {isPending && <Loading />}
@@ -215,13 +165,10 @@ export function SelectItemsContent({
           return (
             <PokemonsCardSelectable
               key={pokemon.id}
-              data={{
-                ...pokemon,
-                thumbnailUrl: pokemon.thumbnailUrl || "",
-              }}
+              data={{ ...pokemon, thumbnailUrl: pokemon.thumbnailUrl || "" }}
               onSelect={handleSelect}
               isSelected={isSelected(pokemon.name)}
-              maxSelected={selectedItemsLen === 3} // Max selected items 3
+              maxSelected={selectedItemsLen === 3}
             />
           );
         })}

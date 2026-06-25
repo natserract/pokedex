@@ -23,9 +23,7 @@ export interface Pokemon {
   location_area_encounters: string;
   /** A list of moves along with learn methods and level details pertaining to specific version groups */
   moves: PokemonMove[];
-  /** A set of sprites used to depict this Pokémon in the game.
-   * A visual representation of the various sprites can be found at [PokeAPI/sprites](https://github.com/PokeAPI/sprites#sprites)
-   */
+  /** A set of sprites used to depict this Pokémon in the game */
   sprites: PokemonSprites;
   /** The species this Pokémon belongs to */
   species: NamedAPIResource;
@@ -97,13 +95,11 @@ export interface PokemonSprites {
   other?: OtherPokemonSprites;
 }
 
-/** Other Pokemon Sprites (Dream World and Official Artwork sprites) */
 export interface OtherPokemonSprites {
   /** Home Artwork Sprites of this Pokémon */
   home: Home;
 }
 
-/** Home sprites */
 export interface Home {
   /** The default depiction of this Pokémon from the front in battle */
   front_default: string | null;

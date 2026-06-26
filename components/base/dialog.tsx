@@ -6,14 +6,13 @@ import { XIcon } from "lucide-react";
 
 import { cn } from "~/utils/cn";
 
+// Dialog Components
 const Root = DialogPrimitive.Root;
-
 const Trigger = DialogPrimitive.Trigger;
-
 const Portal = DialogPrimitive.Portal;
-
 const Close = DialogPrimitive.Close;
 
+// Overlay Component
 const Overlay = React.forwardRef<
   React.ElementRef<typeof DialogPrimitive.Overlay>,
   React.ComponentPropsWithoutRef<typeof DialogPrimitive.Overlay>
@@ -29,6 +28,7 @@ const Overlay = React.forwardRef<
 ));
 Overlay.displayName = DialogPrimitive.Overlay.displayName;
 
+// Content Component
 const Content = React.forwardRef<
   React.ElementRef<typeof DialogPrimitive.Content>,
   React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content>
@@ -53,6 +53,7 @@ const Content = React.forwardRef<
 ));
 Content.displayName = DialogPrimitive.Content.displayName;
 
+// Header Component
 const Header = ({
   className,
   ...props
@@ -67,6 +68,7 @@ const Header = ({
 );
 Header.displayName = "Header";
 
+// Footer Component
 const Footer = ({
   className,
   ...props
@@ -81,6 +83,7 @@ const Footer = ({
 );
 Footer.displayName = "Footer";
 
+// Title Component
 const Title = React.forwardRef<
   React.ElementRef<typeof DialogPrimitive.Title>,
   React.ComponentPropsWithoutRef<typeof DialogPrimitive.Title>
@@ -96,6 +99,7 @@ const Title = React.forwardRef<
 ));
 Title.displayName = DialogPrimitive.Title.displayName;
 
+// Description Component
 const Description = React.forwardRef<
   React.ElementRef<typeof DialogPrimitive.Description>,
   React.ComponentPropsWithoutRef<typeof DialogPrimitive.Description>

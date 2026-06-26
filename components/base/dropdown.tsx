@@ -4,18 +4,15 @@ import React from "react";
 
 import { cn } from "~/utils/cn";
 
+// Primitive Components
 const Root = DropdownMenuPrimitive.Root;
-
 const Trigger = DropdownMenuPrimitive.Trigger;
-
 const Group = DropdownMenuPrimitive.Group;
-
 const Portal = DropdownMenuPrimitive.Portal;
-
 const Sub = DropdownMenuPrimitive.Sub;
-
 const RadioGroup = DropdownMenuPrimitive.RadioGroup;
 
+// Forward Ref Components
 const SubTrigger = React.forwardRef<
   React.ElementRef<typeof DropdownMenuPrimitive.SubTrigger>,
   React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.SubTrigger> & {
@@ -164,6 +161,7 @@ const Separator = React.forwardRef<
 ));
 Separator.displayName = DropdownMenuPrimitive.Separator.displayName;
 
+// Functional Components
 const Shortcut = ({
   className,
   ...props

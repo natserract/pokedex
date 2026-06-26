@@ -100,11 +100,11 @@ export interface PokemonSprites {
 /** Other Pokemon Sprites (Dream World and Official Artwork sprites) */
 export interface OtherPokemonSprites {
   /** Home Artwork Sprites of this Pokémon */
-  home: Home;
+  home: HomeSprites;
 }
 
 /** Home sprites */
-export interface Home {
+export interface HomeSprites {
   /** The default depiction of this Pokémon from the front in battle */
   front_default: string | null;
   /** The female depiction of this Pokémon from the front in battle */
